@@ -91,17 +91,17 @@
     if (side) {
       var groups = all(':scope > div', side).filter(function (g) { return g.querySelector('span[style*="border-radius:5px"]'); });
       var rowsAll = [];
-      groups.forEach(function (g, gi) { all('span[style*="border-radius:5px"]', g).map(function (b) { return b.parentNode; }).forEach(function (r) { var box = r.querySelector('span'); var lab = r.querySelectorAll('span')[1]; if (box && lab) { box.style.background = '#FFFFFF'; rowsAll.push({ g: gi, r: r, box: box, key: norm(lab.textContent).split(' ও ')[0].toLowerCase(), on: false }); r.setAttribute('role', 'checkbox'); r.setAttribute('aria-checked', 'false'); r.setAttribute('tabindex', '0'); r.style.cursor = 'pointer'; r.style.minHeight = '36px'; } }); });
+      groups.forEach(function (g, gi) { all('span[style*="border-radius:5px"]', g).map(function (b) { return b.parentNode; }).forEach(function (r) { var box = r.querySelector('span'); var lab = r.querySelectorAll('span')[1]; if (box && lab) { box.style.background = '#FFFFFF'; rowsAll.push({ g: gi, r: r, box: box, key: norm(lab.textContent).toLowerCase().split(' ও '), on: false }); r.setAttribute('role', 'checkbox'); r.setAttribute('aria-checked', 'false'); r.setAttribute('tabindex', '0'); r.style.cursor = 'pointer'; r.style.minHeight = '36px'; } }); });
       var cardsS = cardsOf(document.body).filter(function (c) { return !side.contains(c) && !c.contains(side); });
-      var emptyMsg = all('div').filter(function (d) { return /কিছু পাচ্ছেন না/.test(d.textContent) && d.children.length <= 2; }).pop();
+      var emptyMsg = all('div').filter(function (d) { return /কিছু পাচ্ছেন না/.test(d.textContent) && d.children.length <= 2; }).pop(); cardsS = cardsS.filter(function (c) { return c !== emptyMsg && !c.hasAttribute('data-ml-empty'); });
       var cnt = all('div').filter(function (d) { return d.children.length === 0 && /সার্ভিস দেখানো হচ্ছে/.test(d.textContent); })[0];
       function applyS() {
         var shown = 0;
-        cardsS.forEach(function (c) { var t = c.textContent.toLowerCase(); var ok = groups.every(function (g, gi) { var on = rowsAll.filter(function (x) { return x.g === gi && x.on; }); return !on.length || on.some(function (x) { return t.indexOf(x.key) >= 0; }); }); c.style.display = ok ? '' : 'none'; if (ok) shown++; });
-        rowsAll.forEach(function (x) { x.box.style.background = x.on ? '#2563EB' : '#FFFFFF'; x.r.setAttribute('aria-checked', x.on ? 'true' : 'false'); });
+        cardsS.forEach(function (c) { var t = c.textContent.toLowerCase(); var ok = groups.every(function (g, gi) { var on = rowsAll.filter(function (x) { return x.g === gi && x.on; }); return !on.length || on.some(function (x) { return x.key.some(function (k) { return t.indexOf(k) >= 0; }); }); }); c.style.display = ok ? '' : 'none'; if (ok) shown++; });
+        rowsAll.forEach(function (x) { x.box.style.background = x.on ? '#0EA5A4' : '#FFFFFF'; x.box.textContent = x.on ? '\u2713' : ''; x.r.setAttribute('role', 'checkbox'); x.r.setAttribute('aria-checked', x.on ? 'true' : 'false'); });
         var onAll = rowsAll.filter(function (x) { return x.on; });
-        if (cnt) cnt.textContent = shown + 'টি সার্ভিস দেখানো হচ্ছে' + (onAll.length ? ' · ফিল্টার: ' + onAll.map(function (x) { return norm(x.r.textContent); }).join(', ') : '');
-        if (emptyMsg) emptyMsg.style.outline = shown ? '' : '2px solid #2563EB';
+        if (cnt) cnt.textContent = shown + 'টি সার্ভিস দেখানো হচ্ছে' + (onAll.length ? ' · ফিল্টার: ' + onAll.map(function (x) { return norm(x.r.textContent).replace(/^\u2713\s*/, ''); }).join(', ') : '');
+        if (emptyMsg) emptyMsg.style.outline = shown ? '' : '2px solid #0B1F3A';
       }
       rowsAll.forEach(function (x) { press(x.r, function () { x.on = !x.on; applyS(); }); });
       var clr2 = leaf('ফিল্টার মুছুন', 'a'); if (clr2) press(clr2, function () { rowsAll.forEach(function (x) { x.on = false; }); applyS(); });
@@ -124,7 +124,7 @@
     if (!d.phone && !d.email) { note(btn, 'ফোন নম্বর অথবা ইমেইল দিন।', false); return; }
     if (!d.name) { note(btn, 'আপনার নাম লিখুন।', false); return; }
     var lines = d.extra.concat(extraLines || []).filter(Boolean);
-    var body = { name: d.name, interest: interest, message: lines.join('\n') || interest, locale: 'bn' }; if (d.phone) body.phone = d.phone; if (d.email) body.email = d.email;
+    var body = { name: d.name, interest: interest, message: lines.join('\n') || interest, locale: window.__mlLang || 'bn' }; if (d.phone) body.phone = d.phone; if (d.email) body.email = d.email;
     post(body).then(function (r) { if (r.ok) { note(btn, okMsg || 'ধন্যবাদ, আপনার অনুরোধ পেয়েছি। আমাদের টিম যোগাযোগ করবে।', true); all('input,textarea', root).forEach(function (i) { if (i.type !== 'checkbox') i.value = ''; }); } else note(btn, err(r.j), false); });
   }
   function miniForm(btn, interest, fields, okMsg, extraFn) {

@@ -47,7 +47,7 @@
       if (!v('f2') && !v('f3')) return note(send, 'ফোন বা ইমেইল দিন।', false);
       if (!v('f5')) return note(send, 'আপনার প্রয়োজন লিখুন।', false);
       var msg = v('f5'); if (v('f6')) msg += '\nবাজেট: ' + v('f6'); if (v('f7')) msg += '\nপ্রত্যাশিত তারিখ: ' + v('f7');
-      var body = { name: v('f1'), company: v('f4') || null, interest: chipWrap && chipWrap.__sel ? chipWrap.__sel() : null, message: msg, locale: 'bn' };
+      var body = { name: v('f1'), company: v('f4') || null, interest: chipWrap && chipWrap.__sel ? chipWrap.__sel() : null, message: msg, locale: window.__mlLang || 'bn' };
       if (v('f2')) body.phone = v('f2'); if (v('f3')) body.email = v('f3');
       note(send, 'পাঠানো হচ্ছে…', true);
       post('/leads', body).then(function (r) {
@@ -83,7 +83,7 @@
         var v = function (id) { return (document.getElementById(id).value || '').trim(); };
         if (!v('r1') || !v('r2') || !document.getElementById('r6').value) return note(rg, 'নাম, ইমেইল ও পাসওয়ার্ড দিন।', false);
         note(rg, 'অ্যাকাউন্ট খোলা হচ্ছে…', true);
-        post('/auth/register', { name: v('r1'), email: v('r2'), password: document.getElementById('r6').value, company: v('r5') || null, locale: 'bn' }).then(function (r) { done(r, rg); }).catch(function () { note(rg, 'নেটওয়ার্ক সমস্যা।', false); });
+        post('/auth/register', { name: v('r1'), email: v('r2'), password: document.getElementById('r6').value, company: v('r5') || null, locale: window.__mlLang || 'bn' }).then(function (r) { done(r, rg); }).catch(function () { note(rg, 'নেটওয়ার্ক সমস্যা।', false); });
       });
     }
   }

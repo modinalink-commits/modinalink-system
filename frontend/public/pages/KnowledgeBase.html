@@ -4,61 +4,185 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>হেল্প সেন্টার</title>
+<meta name="theme-color" content="#0B1F3A">
 <link rel="icon" href="/favicon.svg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap">
 <style>
 body{margin:0;font-family:'Inter','Noto Sans Bengali',sans-serif;}
-a{color:#1D4ED8;text-decoration:none}a:hover{text-decoration:underline}
 
-/* ModinaLink brand theme: charcoal + orange */
-a{color:#C2410C}
-[style*="#2563EB" i],[style*="#1D4ED8" i]{border-color:#FF7900!important}
-[style*="color:#0F172A" i]{color:#26272B!important}
-[style*="background:#0F172A" i]{background:#26272B!important}
-[style*="background:#F8FAFC" i]{background:#F3F4F6!important}
-[style*="background:#F1F5F9" i]{background:#F3F4F6!important}
-[style*="background:#E2E8F0" i]{background:#D7D9DE!important}
-[style*="solid #F1F5F9" i]{border-color:#E6E8EC!important}
-[style*="#E2E8F0" i],[style*="#CBD5E1" i]{border-color:#D7D9DE!important}
-[style*="color:#475569" i],[style*="color:#64748B" i]{color:#62656D!important}
-[style*="color:#94A3B8" i]{color:#8A8D95!important}
-[style*="background:#EFF6FF" i],[style*="background:#DBEAFE" i],[style*="background:#CCFBF1" i],[style*="background:#F0FDFA" i]{background:#FFF1E3!important}
-[style*="color:#1E40AF" i],[style*="color:#1E3A8A" i],[style*="color:#0F766E" i]{color:#9A3412!important}
-[style*="#BFDBFE" i]{border-color:#FFD9B3!important}
-[style*="color:#2563EB" i],[style*="color:#1D4ED8" i]{color:#C2410C!important}
-[style*="background:#14B8A6" i]{background:#26272B!important}
-[style*="color:#14B8A6" i]{color:#62656D!important}
-[style*="background:#2563EB" i],[style*="background:#1D4ED8" i]{background:#FF7900!important;color:#26272B!important}
-[style*="background:#2563EB" i] :where(span,b,div,a,i,em,strong,small,h1,h2,h3,p),[style*="background:#1D4ED8" i] :where(span,b,div,a,i,em,strong,small){color:#26272B!important}
-[style*="gradient" i][style*="2563EB" i]:not([style*="0F172A" i]):not([style*="1E3A8A" i]):not([style*="1E40AF" i]):not([style*="clip" i]){background:linear-gradient(135deg,#FF7900,#FFA040)!important;color:#26272B!important}
-[style*="gradient" i][style*="2563EB" i]:not([style*="0F172A" i]):not([style*="1E3A8A" i]):not([style*="1E40AF" i]):not([style*="clip" i]) :where(span,b,div,a,i,em,strong,small,h1,h2,h3,p){color:#26272B!important}
-[style*="gradient" i]:is([style*="0F172A" i],[style*="1E3A8A" i],[style*="1E40AF" i]):not([style*="clip" i]){background:linear-gradient(135deg,#26272B,#3A3B41 62%,#4B3321)!important}
-[style*="background:rgba(37,99,235" i]{background:rgba(255,121,0,.10)!important}
-[style*="background:rgba(20,184,166" i]{background:rgba(38,39,43,.07)!important}
-[style*="rgba(37,99,235" i]{box-shadow:0 20px 44px -24px rgba(255,121,0,.45)!important}
-[fill="#2563EB" i],[fill="#1D4ED8" i]{fill:#FF7900!important}
-[fill="#14B8A6" i]{fill:#26272B!important}
-[stroke="#2563EB" i],[stroke="#1D4ED8" i]{stroke:#FF7900!important}
-[stroke="#14B8A6" i]{stroke:#26272B!important}
-[stop-color="#2563EB" i],[stop-color="#1D4ED8" i]{stop-color:#FF7900!important}
-[stop-color="#14B8A6" i]{stop-color:#26272B!important}
-[stroke="#E2E8F0" i]{stroke:#D7D9DE!important}
-#top::before{background:radial-gradient(circle,rgba(255,121,0,.20),rgba(255,121,0,0) 68%)!important}
-#top::after{background:radial-gradient(circle,rgba(38,39,43,.13),rgba(38,39,43,0) 68%)!important}
-#top h1:not(.ml-grad){background:linear-gradient(90deg,#26272B,#E56A00,#FF7900,#26272B)!important;background-size:200% 100%!important;-webkit-background-clip:text!important;background-clip:text!important}
-.ml-grad{background:linear-gradient(90deg,#FF7900,#26272B,#FF7900)!important;background-size:200% 100%!important;-webkit-background-clip:text!important;background-clip:text!important}
-.ml-lift:hover,#top [style*="border-radius:1"]:hover{box-shadow:0 18px 40px -18px rgba(255,121,0,.35)}
-/* craft: no decorative gradient washes or shimmer text */
-#top::before,#top::after{display:none!important}
-#top h1:not(.ml-grad){background:none!important;-webkit-text-fill-color:currentColor!important;animation:none!important}
-/* theme layer 2: tints and hero gradients */
-[style*="gradient" i][style*="EFF6FF" i],[style*="gradient" i][style*="DBEAFE" i]{background:linear-gradient(135deg,#FFF1E3,#F3F4F6)!important}
-[style*="radial-gradient(circle,rgba(37,99,235" i]{background:radial-gradient(circle,rgba(255,121,0,.22),rgba(255,121,0,0) 68%)!important}
-[style*="radial-gradient(circle,rgba(20,184,166" i]{background:radial-gradient(circle,rgba(38,39,43,.14),rgba(38,39,43,0) 68%)!important}
-[style*="linear-gradient(rgba(37,99,235" i]{background-image:linear-gradient(rgba(38,39,43,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(38,39,43,.05) 1px,transparent 1px)!important}
 
+/* ===== ModinaLink v2 preview layer (design tokens from owner brief) ===== */
+:root{--primary:#0B1F3A;--accent:#0EA5A4;--accent-h:#0B8584;--accent-t:#0A7C7B;--hl:#F59E0B;--bg:#FFFFFF;--surface:#F5F7FA;--border:#E2E8F0;--text:#0F172A;--muted:#475569;--ok:#15803D;--warn:#B45309;--neutral:#64748B;--tint:#E6F6F6;--tint-b:#BFE6E5;--on-accent:#0B1F3A;--r-card:12px;--r-btn:10px;--sec:96px;--gut:24px;
+--f-head:'Hind Siliguri','Inter','Noto Sans Bengali',sans-serif;--f-body:'Inter','Noto Sans Bengali',sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--f-body);font-size:17px;line-height:28px;color:var(--text);background:var(--bg)}
+#top{background:var(--surface)!important;line-height:28px!important;overflow-x:clip}
+a{color:var(--accent-t);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px;border-radius:6px}
+h1,h2,h3{font-family:var(--f-head)!important;color:var(--text)}
+h1{font-size:48px!important;line-height:56px!important;font-weight:700!important}
+h2{font-size:32px!important;line-height:40px!important;font-weight:700!important}
+h3,.ml-h3{font-size:20px!important;line-height:30px!important;font-weight:700!important;margin:0!important}
+p{font-size:17px;line-height:28px}
+/* containers + sections */
+[style*="max-width:1280px"]{max-width:1200px!important;padding-left:var(--gut)!important;padding-right:var(--gut)!important}
+[style*="max-width:960px"]{padding-left:var(--gut)!important;padding-right:var(--gut)!important}
+.ml-sec{padding-top:var(--sec)!important;padding-bottom:var(--sec)!important}
+.ml-sec-w{background:var(--bg)!important;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.ml-sec-s{background:var(--surface)!important}
+/* body text sizes */
+[style*="font-size:14px"][style*="line-height:1.8"],[style*="font-size:14px"][style*="line-height:1.7"],[style*="font-size:14px"][style*="line-height:1.6"],[style*="font-size:14px"][style*="line-height:1.9"]{font-size:15px!important;line-height:26px!important}
+[style*="font-size:16px"][style*="line-height:1.8"]{font-size:17px!important;line-height:28px!important}
+/* colour mapping: old blue/teal -> tokens */
+[style*="background:#F8FAFC" i],[style*="background:#F1F5F9" i]{background:var(--surface)!important}
+[style*="color:#475569" i],[style*="color:#64748B" i]{color:var(--muted)!important}
+[style*="color:#94A3B8" i]{color:var(--muted)!important}
+[style*="color:#0F172A" i]{color:var(--text)!important}
+[style*="#CBD5E1" i]{border-color:#CBD5E1!important}
+[style*="background:#EFF6FF" i],[style*="background:#E0F2FE" i],[style*="background:#DBEAFE" i],[style*="background:#F0FDFA" i]{background:var(--tint)!important}
+[style*="color:#1E40AF" i],[style*="color:#1E3A8A" i]{color:var(--primary)!important}
+[style*="#BFDBFE" i]{border-color:var(--tint-b)!important}
+[style*="background:#BFDBFE" i],[style*="background:#DBEAFE" i],[style*="background:#99F6E4" i]{background:var(--tint-b)!important}
+[style*="color:#2563EB" i],[style*="color:#1D4ED8" i],[style*="color:#0F766E" i]{color:var(--accent-t)!important}
+[style*="background:#CCFBF1" i]{background:var(--tint)!important}
+[style*="color:#115E59" i]{color:var(--primary)!important}
+[style*="background:#FEF9C3" i]{background:#FEF3C7!important}
+[style*="stroke=" i]{}
+svg[stroke="#2563EB" i],svg [stroke="#2563EB" i]{stroke:var(--accent-t)!important}
+[fill="#2563EB" i]{fill:var(--accent)!important}[fill="#14B8A6" i]{fill:var(--accent)!important}
+/* cards */
+[style*="border-radius:16px"]{border-radius:var(--r-card)!important}
+[style*="border:1px solid #E2E8F0"][style*="border-radius:16px"]{box-shadow:0 1px 2px rgba(15,23,42,.05),0 6px 18px -12px rgba(15,23,42,.14)}
+/* buttons */
+.ml-btn{display:inline-flex!important;align-items:center;justify-content:center;box-sizing:border-box;min-height:48px;height:48px;padding:0 24px!important;border-radius:var(--r-btn)!important;font-size:16px!important;font-weight:600!important;line-height:1!important;text-decoration:none!important;cursor:pointer;font-family:var(--f-body);transition:background-color .15s,box-shadow .15s,transform .15s;border:1px solid transparent;white-space:nowrap}
+.ml-btn-p{background:var(--accent)!important;color:var(--on-accent)!important;border-color:var(--accent)!important}
+.ml-btn-p:hover{background:var(--accent-h)!important;color:#fff!important;border-color:var(--accent-h)!important;text-decoration:none!important}
+.ml-btn-s{background:#fff!important;color:var(--text)!important;border:1px solid #CBD5E1!important}
+.ml-btn-s:hover{border-color:var(--primary)!important;box-shadow:0 0 0 1px var(--primary);text-decoration:none!important}
+.ml-btn-sm{min-height:44px;height:44px;padding:0 18px!important;font-size:15px!important}
+.ml-btn-d{background:#fff!important;color:var(--primary)!important}
+/* step numbers */
+.ml-num{flex:none;width:32px;height:32px;border-radius:999px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Inter',sans-serif;font-weight:700;font-size:15px;line-height:1}
+.ml-num-lg{width:40px;height:40px;font-size:17px;margin-bottom:12px}
+.ml-num.hl{background:var(--hl);color:var(--primary)}
+/* header */
+.ml-hdr{position:sticky;top:0;z-index:50;background:#fff!important;border-bottom:1px solid var(--border)}
+.ml-hdr-in{max-width:1200px;margin:0 auto;padding:0 var(--gut)!important;min-height:72px;display:flex;align-items:center;gap:24px;box-sizing:border-box}
+.ml-brand{display:flex;align-items:center;gap:10px;text-decoration:none!important;color:var(--text)!important;flex:none}
+.ml-brand b{display:block;font-size:18px;line-height:20px;font-weight:700}.ml-brand small{display:block;font-size:14px;line-height:18px;color:var(--muted);font-weight:500}
+.ml-nav{display:flex;gap:4px 8px;flex:1;justify-content:center}
+.ml-nav a{color:var(--text)!important;font-size:15px;font-weight:500;padding:0 12px;min-height:44px;display:inline-flex;align-items:center;border-radius:8px;text-decoration:none!important}
+.ml-nav a:hover{background:var(--surface)}
+.ml-nav a[aria-current="page"]{font-weight:700;box-shadow:inset 0 -3px 0 var(--accent)}
+.ml-hdr-r{display:flex;align-items:center;gap:12px;flex:none}
+.ml-login{color:var(--text)!important;font-size:15px;font-weight:600;padding:0 8px;min-height:44px;display:inline-flex;align-items:center}
+.ml-lang{display:inline-flex;align-items:center;gap:2px;font-size:14px;color:var(--muted);font-weight:500}.ml-lang i{font-style:normal;color:var(--border)}.ml-lang button{all:unset;cursor:pointer;min-height:44px;min-width:36px;padding:0 6px;text-align:center;box-sizing:border-box;color:var(--muted);border-radius:6px}.ml-lang button[aria-pressed="true"]{color:var(--primary);font-weight:700;text-decoration:underline;text-underline-offset:4px}.ml-lang button:focus-visible{outline:2px solid var(--accent-t);outline-offset:1px}.ml-lang-m{display:none!important}
+.ml-burger{display:none;width:48px;height:48px;border:1px solid #CBD5E1;border-radius:var(--r-btn);background:#fff;cursor:pointer;align-items:center;justify-content:center;margin-left:auto;padding:0}
+.ml-burger span,.ml-burger span::before,.ml-burger span::after{display:block;width:22px;height:2px;background:var(--primary);border-radius:2px;content:"";position:relative;transition:transform .2s,background .2s}
+.ml-burger span::before{position:absolute;top:-7px}.ml-burger span::after{position:absolute;top:7px}
+.ml-hdr.ml-open .ml-burger span{background:transparent}
+.ml-hdr.ml-open .ml-burger span::before{transform:translateY(7px) rotate(45deg)}
+.ml-hdr.ml-open .ml-burger span::after{transform:translateY(-7px) rotate(-45deg)}
+.ml-menu-cta{display:none}
+/* hero */
+.ml-hero{padding:80px 0 var(--sec)!important}
+.ml-hero-pill{display:inline-block;background:var(--tint)!important;color:var(--primary)!important;font-size:14px!important;font-weight:600;line-height:20px!important;padding:6px 14px!important;border-radius:999px!important}
+.ml-hero-sub{margin:0 0 32px!important;font-size:17px!important;line-height:28px!important;color:var(--muted)!important;max-width:560px}
+/* comparison table */
+.ml-table-wrap{background:#fff;border:1px solid var(--border);border-radius:var(--r-card);overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.ml-table{width:100%;border-collapse:collapse;font-size:15px;line-height:24px;table-layout:fixed}
+.ml-table th,.ml-table td{padding:16px 20px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border);color:var(--text)}
+.ml-table thead th{background:var(--surface);font-family:var(--f-head);font-size:20px;line-height:30px;font-weight:700;border-bottom:1px solid var(--border)}
+.ml-table tbody th{width:22%;font-weight:600;color:var(--muted);font-size:15px;background:#fff}
+.ml-table tbody tr:last-child th,.ml-table tbody tr:last-child td{border-bottom:0}
+.ml-table td b{color:var(--text)}
+main a:not([class]):not([style*="display:flex"]){text-decoration:underline;text-underline-offset:3px}
+/* checkbox ticks (services filter) */
+[role="checkbox"]>span:first-child{display:flex!important;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--primary);line-height:1}
+/* mobile plan cards (shown instead of the table on phones) */
+.ml-plans-m{display:none}
+.ml-plan{background:#fff;border:1px solid var(--border);border-radius:var(--r-card);padding:24px;display:flex;flex-direction:column;gap:8px}
+.ml-plan dl{margin:0;display:grid;gap:10px}.ml-plan dt{font-size:14px;line-height:22px;font-weight:600;color:var(--muted)}.ml-plan dd{margin:0;font-size:15px;line-height:24px}
+/* proof + placeholder */
+.ml-ph{display:inline-block;border:1.5px dashed var(--hl);background:#FFFBEB;color:#92400E;border-radius:6px;padding:0 8px;font-size:14px;line-height:24px}
+/* form */
+.ml-form{display:flex;flex-direction:column;gap:16px}
+.ml-form label{display:block;font-size:15px;font-weight:600;line-height:24px;margin-bottom:4px;color:var(--text)}
+.ml-form input,.ml-form select,.ml-form textarea{width:100%;box-sizing:border-box;min-height:48px;border:1px solid #94A3B8;border-radius:var(--r-btn);padding:12px 14px;font-size:16px;font-family:var(--f-body);color:var(--text);background:#fff;line-height:24px}
+.ml-form textarea{min-height:96px;resize:vertical}
+.ml-form input:focus,.ml-form select:focus,.ml-form textarea:focus{outline:3px solid var(--primary);outline-offset:1px;border-color:var(--primary)}
+.ml-form [aria-invalid="true"]{border-color:#B91C1C}
+.ml-req{color:#B91C1C;font-weight:700}
+.ml-hint{font-size:14px;line-height:22px;color:var(--muted);margin:0}
+.ml-status{font-size:15px;line-height:24px;font-weight:600;margin:0;min-height:0}
+.ml-status.ok{color:var(--ok)}.ml-status.err{color:#B91C1C}
+.ml-cta-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:stretch}
+.ml-cta-l{background:var(--primary);color:#fff;border-radius:var(--r-card);padding:40px;display:flex;flex-direction:column;gap:16px}
+.ml-cta-l h2{color:#fff!important;margin:0!important}
+.ml-cta-l p{margin:0;color:#D6DEE9;font-size:17px;line-height:28px}
+.ml-cta-l a{color:#fff!important;text-decoration:underline}
+.ml-cta-l .ml-ph{background:transparent;color:#FDE68A;border-color:#FDE68A}
+.ml-cta-r{background:#fff;border:1px solid var(--border);border-radius:var(--r-card);padding:32px;box-shadow:0 1px 2px rgba(15,23,42,.05),0 12px 28px -18px rgba(15,23,42,.2)}
+/* footer */
+.ml-foot a{color:var(--muted)!important;text-decoration:none}.ml-foot a:hover{color:var(--primary)!important;text-decoration:underline}
+.ml-foot-links{display:flex;flex-direction:column}
+.ml-foot-links a{min-height:36px;display:inline-flex;align-items:center;font-size:15px}
+/* tablet */
+@media (max-width:1100px){
+ [style*="grid-template-columns:repeat(4"],[style*="grid-template-columns:repeat(3"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ [style*="grid-template-columns:repeat(5"]{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .ml-nav a{padding:0 8px;font-size:14px}.ml-lang:not(.ml-lang-m){display:none}.ml-nav .ml-lang-m,.ml-menu-cta .ml-lang-m{display:inline-flex!important;justify-content:center}
+}
+/* mobile */
+@media (max-width:900px){
+ .ml-burger{display:inline-flex}
+ .ml-hdr-in{min-height:64px;gap:12px}
+ .ml-nav,.ml-hdr-r{display:none}
+ .ml-hdr.ml-open .ml-nav{display:flex;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:#fff;padding:8px var(--gut) 0;border-bottom:1px solid var(--border);box-shadow:0 18px 30px -20px rgba(15,23,42,.35);align-items:stretch;gap:0}
+ .ml-hdr.ml-open .ml-nav a{min-height:48px;padding:0 4px;font-size:16px;border-bottom:1px solid var(--border);border-radius:0}
+ .ml-hdr.ml-open .ml-nav a[aria-current="page"]{box-shadow:none;color:var(--accent-t)!important}
+ .ml-hdr.ml-open .ml-menu-cta{display:flex;flex-direction:column;gap:12px;padding:16px 0 20px}
+ .ml-menu-cta .ml-btn{width:100%}
+ .ml-cta-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:768px){
+ :root{--sec:64px;--gut:20px}
+ h1{font-size:32px!important;line-height:40px!important}
+ h2{font-size:24px!important;line-height:32px!important}
+ .ml-hero{padding:32px 0 var(--sec)!important}
+ [style*="grid-template-columns:repeat("]{grid-template-columns:minmax(0,1fr)!important}
+ [style*="flex:1 1 520px"],[style*="flex:1 1 460px"],[style*="flex:1 1 480px"],[style*="flex:1 1 380px"],[style*="flex:1.4 1 560px"],[style*="flex:1 1 420px"],[style*="flex:1 1 640px"],[style*="flex:1 1 680px"],[style*="flex:0 1 360px"]{flex:1 1 100%!important;min-width:0!important}
+ [style*="gap:56px"],[style*="gap:48px"]{gap:28px!important}
+ .ml-btn{width:100%;white-space:normal}
+ .ml-hero .ml-btn{width:100%}
+ [style*="padding:48px"]{padding:28px!important}
+ .ml-cta-l,.ml-cta-r{padding:24px}
+ .ml-table-wrap{display:none}
+ .ml-plans-m{display:grid!important;grid-template-columns:minmax(0,1fr);gap:16px}
+ /* services page */
+ [style*="flex:0 0 260px"]{flex:1 1 100%!important;padding:20px!important}
+ [style*="flex:0 0 260px"] [style*="flex-direction:column;gap:6px"]{flex-direction:row!important;flex-wrap:wrap;gap:4px 20px!important}
+ [style*="flex:0 0 260px"] [role="checkbox"]{min-height:44px!important}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+/* leftover blue surfaces -> brand tokens */
+div[style*="background:#2563EB" i],section[style*="background:#2563EB" i],div[style*="background:#1D4ED8" i]{background:var(--primary)!important;color:#fff!important}
+div[style*="background:#2563EB" i] :where(div,span,p,b,h1,h2,h3,li){color:#fff}
+span[style*="background:#2563EB" i],i[style*="background:#2563EB" i]{background:var(--primary)!important;color:#fff!important}
+a[style*="background:#2563EB" i],button[style*="background:#2563EB" i],a[style*="background:#1D4ED8" i]{background:var(--accent)!important;color:var(--on-accent)!important}
+[style*="linear-gradient"][style*="#2563EB" i]:not([style*="clip" i]){background:linear-gradient(180deg,var(--accent),var(--primary))!important}
+[style*="rgba(37,99,235" i]{background-color:rgba(14,165,164,.12)!important}
+
+/* same colours after JS re-serialises inline styles to rgb() */
+div[style*="background: rgb(37, 99, 235)"],div[style*="background-color: rgb(37, 99, 235)"],div[style*="background: rgb(29, 78, 216)"]{background:var(--primary)!important;color:#fff!important}
+div[style*="background: rgb(37, 99, 235)"] :where(div,span,p,b,h1,h2,h3,li){color:#fff}
+a[style*="background: rgb(37, 99, 235)"],button[style*="background: rgb(37, 99, 235)"]{background:var(--accent)!important;color:var(--on-accent)!important}
+[style*="color: rgb(37, 99, 235)"],[style*="color: rgb(29, 78, 216)"],[style*="color: rgb(20, 184, 166)"],[style*="color:#14B8A6" i]{color:var(--accent-t)!important}
+[style*="background: rgb(20, 184, 166)"],[style*="background:#14B8A6" i]{background:var(--accent)!important;color:var(--on-accent)!important}
+[style*="background: rgb(20, 184, 166)"] *,[style*="background:#14B8A6" i] *{color:var(--on-accent)!important}
 </style>
 
 </head>
@@ -66,14 +190,7 @@ a{color:#C2410C}
 
 <div id="top" style="width:100%;background:#F8FAFC;color:#0F172A;font-family:'Inter','Noto Sans Bengali',sans-serif;line-height:1.6">
 
-<div style="background:#FFFFFF;border-bottom:1px solid #E2E8F0">
-<div style="max-width:1280px;margin:0 auto;padding:16px 48px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:24px;justify-content:space-between">
-<a href="/" style="display:flex;align-items:center;gap:10px;color:#0F172A;text-decoration:none">
-<svg width="56" height="32" viewBox="20 8 316 182" role="img" aria-label="ModinaLink"><g transform="translate(15 10)" fill="none" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"><path stroke="#26272B" d="M26 164 V57 C26 28 45 22 61 44 L110 108 Q120 122 132 107 L190 35 Q205 20 216 36 M158 111 V161"/><path stroke="#FF7900" d="M216 36 V139 Q216 158 237 158 H300"/></g></svg>
-<span style="line-height:1.15"><span style="display:block;font-size:18px;font-weight:700">ModinaLink</span><span style="display:block;font-size:14px;color:#475569;font-weight:500">Help Center</span></span></a>
-<div style="display:flex;align-items:center;gap:20px;font-size:14px;color:#475569"><span>বাংলা | EN</span><a href="/status" style="font-weight:600">সার্ভিস স্ট্যাটাস</a><a href="/design/portal" style="font-weight:600">Client Login</a></div>
-</div>
-</div>
+<div class="ml-hdr" id="mlhdr" style="background:#FFFFFF;border-bottom:1px solid #E2E8F0;position:sticky;top:0;z-index:50"><div class="ml-hdr-in"><a class="ml-brand" href="/"><svg width="56" height="32" viewBox="20 8 316 182" role="img" aria-hidden="true" focusable="false"><g transform="translate(15 10)" fill="none" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"><path stroke="#26272B" d="M26 164 V57 C26 28 45 22 61 44 L110 108 Q120 122 132 107 L190 35 Q205 20 216 36 M158 111 V161"/><path stroke="#FF7900" d="M216 36 V139 Q216 158 237 158 H300"/></g></svg><span><b>ModinaLink</b><small>IT Solution</small></span></a><nav class="ml-nav" id="mlnav" aria-label="প্রধান মেনু"><a href="/">হোম</a><a href="/industries">সলিউশন</a><a href="/services">সার্ভিস</a><a href="/software">প্রোডাক্ট</a><a href="/portfolio">পোর্টফোলিও</a><a href="/help" aria-current="page">সাপোর্ট</a><a href="/#contact">যোগাযোগ</a><div class="ml-menu-cta"><span class="ml-lang ml-lang-m" role="group" aria-label="ভাষা / Language"><button type="button" data-lang="bn" aria-pressed="true">বাংলা</button><i aria-hidden="true">|</i><button type="button" data-lang="en" aria-pressed="false">EN</button></span><a class="ml-btn ml-btn-s" href="/login">Client Login</a><a class="ml-btn ml-btn-p" href="/#contact">কনসালটেশন বুক করুন</a></div></nav><div class="ml-hdr-r"><span class="ml-lang" role="group" aria-label="ভাষা / Language"><button type="button" data-lang="bn" aria-pressed="true">বাংলা</button><i aria-hidden="true">|</i><button type="button" data-lang="en" aria-pressed="false">EN</button></span><a class="ml-login" href="/login">Client Login</a><a class="ml-btn ml-btn-p ml-btn-sm" href="/#contact">কনসালটেশন বুক করুন</a></div><button class="ml-burger" type="button" aria-expanded="false" aria-controls="mlnav" aria-label="মেনু খুলুন"><span></span></button></div></div><main id="main">
 
 <div style="max-width:1280px;margin:0 auto;padding:56px 48px 24px;box-sizing:border-box">
 <h1 style="margin:0 0 10px;font-size:40px;font-weight:700;line-height:1.35">কীভাবে সাহায্য করতে পারি?</h1>
@@ -149,11 +266,18 @@ a{color:#C2410C}
 </div>
 </div>
 
-<div style="background:#FFFFFF;border-top:1px solid #E2E8F0;padding:28px 0">
-<div style="max-width:1280px;margin:0 auto;padding:0 48px;box-sizing:border-box;font-size:14px;color:#475569">© ModinaLink IT Solution · Demo (নমুনা ডেটা) — প্রকাশের আগে মালিকের অনুমোদন প্রয়োজন</div>
-</div>
+</main><div class="ml-foot" style="background:#FFFFFF;border-top:1px solid #E2E8F0;padding:56px 0 32px"><div style="max-width:1280px;margin:0 auto;padding:0 48px;box-sizing:border-box"><div style="display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between"><div style="flex:1 1 280px;min-width:0"><div style="font-size:18px;font-weight:700;color:#0F172A">ModinaLink IT Solution</div><div style="font-size:15px;color:#475569;margin-top:8px;line-height:26px">মদিনালিংক আইটি সলিউশন<br>আপনার ব্যবসার ডিজিটাল সহযোগী</div></div><nav style="flex:1 1 160px" aria-label="দ্রুত লিংক"><div style="font-size:15px;font-weight:700;margin-bottom:8px;color:#0F172A">দ্রুত লিংক</div><div class="ml-foot-links"><a href="/services">সার্ভিস</a><a href="/industries">সলিউশন</a><a href="/software">প্রোডাক্ট</a><a href="/prices">মূল্য তালিকা</a></div></nav><nav style="flex:1 1 160px" aria-label="নীতিমালা"><div style="font-size:15px;font-weight:700;margin-bottom:8px;color:#0F172A">নীতিমালা</div><div class="ml-foot-links"><a href="/trust">শর্তাবলি</a><a href="/trust">গোপনীয়তা নীতি</a><a href="/trust">রিফান্ড ও বাতিল</a><a href="/trust">AI ডেটা ব্যবহার</a></div></nav><div style="flex:1 1 260px;min-width:0"><div style="font-size:15px;font-weight:700;margin-bottom:8px;color:#0F172A">যোগাযোগ</div><div class="ml-foot-links" style="font-size:15px;color:#475569"><a href="tel:+8801324884488">01324-884488</a><a href="mailto:modinalink@gmail.com">modinalink@gmail.com</a><span style="line-height:26px;padding:4px 0">Shop No.35 (3rd Floor), 92 Station Road, Reazuddin Bazar, Chittagong</span><span style="padding:4px 0"><span class="ml-ph">[কাজের সময় — মালিকের কাছ থেকে প্রয়োজন]</span></span></div></div></div><div style="border-top:1px solid #E2E8F0;margin-top:32px;padding-top:20px;font-size:14px;line-height:22px;color:#475569">© ModinaLink IT Solution · Demo (নমুনা ডেটা) — প্রকাশের আগে মালিকের অনুমোদন প্রয়োজন</div></div></div>
 </div>
 
+<script src="/lang.js" defer></script>
+<script>
+(function(){var h=document.getElementById('mlhdr');if(!h)return;var b=h.querySelector('.ml-burger');
+function set(o){h.classList.toggle('ml-open',o);b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'মেনু বন্ধ করুন':'মেনু খুলুন')}
+b.addEventListener('click',function(){set(!h.classList.contains('ml-open'))});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('ml-open')){set(false);b.focus()}});
+h.querySelectorAll('.ml-nav a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
+})();
+</script>
 <script src="/design-app.js" defer></script>
 <script src="/interact.js" defer></script>
 <script src="/motion.js" defer></script>
