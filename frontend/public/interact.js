@@ -1,6 +1,6 @@
 /* ModinaLink: gives the public design pages their working controls
    (filters, request forms, subscribe, preferences, AI-agent launcher).
-   Everything that has no backend yet is labelled Demo (নমুনা ডেটা). */
+   Everything that has no backend yet is labelled Preview. */
 (function () {
   var path = location.pathname.replace(/\/+$/, '') || '/';
   function all(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -32,7 +32,7 @@
   if (ai) {
     var panel = T('div', 'position:fixed;right:16px;bottom:72px;z-index:60;width:min(340px,calc(100vw - 32px));background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.18);padding:18px;display:none;flex-direction:column;gap:10px;font-size:14px;line-height:1.7');
     panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'AI এজেন্ট');
-    panel.appendChild(T('div', 'font-weight:700;font-size:16px', 'AI এজেন্ট · Demo (নমুনা ডেটা)'));
+    panel.appendChild(T('div', 'font-weight:700;font-size:16px', 'AI এজেন্ট · প্রিভিউ'));
     panel.appendChild(T('div', 'color:#475569', 'স্বয়ংক্রিয় AI উত্তর এখনো চালু হয়নি। এখনই মানুষের সাথে কথা বলতে চাইলে নিচের যেকোনোটি বেছে নিন।'));
     [['লগইন করে লাইভ চ্যাট', '/login'], ['কোটেশনের অনুরোধ', '/quote'], ['সহায়তা কেন্দ্র', '/help']].forEach(function (x) { var a = T('a', PILL + ';text-decoration:none;justify-content:center', x[0]); a.href = x[1]; panel.appendChild(a); });
     var cl = T('button', PILL + ';justify-content:center', 'বন্ধ করুন'); cl.type = 'button'; cl.addEventListener('click', function () { panel.style.display = 'none'; }); panel.appendChild(cl);
@@ -160,7 +160,7 @@
     if (fb) press(fb, function () {
       var g = document.getElementById('f1'); if (!g || !g.value.trim()) { note(fb, 'আপনার সমস্যা বা লক্ষ্য লিখুন।', false); return; }
       var res = document.getElementById('ml-finder'); if (!res) { res = T('div', 'margin-top:16px;border:1px solid #E2E8F0;border-radius:16px;padding:18px;background:#fff;display:flex;flex-direction:column;gap:10px;line-height:1.7'); res.id = 'ml-finder'; fb.parentNode.parentNode.insertBefore(res, fb.parentNode.nextSibling); }
-      res.textContent = ''; res.appendChild(T('div', 'font-weight:700;font-size:16px', 'সম্ভাব্য পরের ধাপ · Demo (নমুনা ডেটা)'));
+      res.textContent = ''; res.appendChild(T('div', 'font-weight:700;font-size:16px', 'সম্ভাব্য পরের ধাপ'));
       res.appendChild(T('div', 'color:#475569', 'আপনার লক্ষ্য: ' + g.value.trim() + '। স্বয়ংক্রিয় সুপারিশ এখনো চালু হয়নি; এই লক্ষ্য ধরে আমাদের টিম সঠিক সার্ভিস ও আনুমানিক সময় জানাবে।'));
       var row = T('div', 'display:flex;gap:8px;flex-wrap:wrap'); [['সব সার্ভিস দেখুন', '/services'], ['এই লক্ষ্য নিয়ে কোটেশন নিন', '/quote']].forEach(function (x) { var a = T('a', PILL + ';text-decoration:none', x[0]); a.href = x[1]; row.appendChild(a); });
       try { localStorage.setItem('ml_finder_goal', g.value.trim()); } catch (e) {} res.appendChild(row);
@@ -170,7 +170,7 @@
   if (path === '/help') {
     var arts = all('a[href="#top"]').filter(function (a) { return norm(a.textContent).length > 3; });
     arts.forEach(function (a) {
-      var box = T('div', 'display:none;font-size:14px;line-height:1.7;color:#475569;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:12px;margin-top:8px'); box.textContent = 'Demo (নমুনা ডেটা): এই নিবন্ধের পূর্ণ লেখা প্রকাশের আগে যোগ হবে। এখনই সাহায্য চাইলে কোটেশন পাতা বা লগইন করে লাইভ চ্যাট ব্যবহার করুন।';
+      var box = T('div', 'display:none;font-size:14px;line-height:1.7;color:#475569;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:12px;margin-top:8px'); box.textContent = 'প্রিভিউ: এই নিবন্ধের পূর্ণ লেখা প্রকাশের আগে যোগ হবে। এখনই সাহায্য চাইলে কোটেশন পাতা বা লগইন করে লাইভ চ্যাট ব্যবহার করুন।';
       a.parentNode.insertBefore(box, a.nextSibling); press(a, function () { box.style.display = box.style.display === 'none' ? 'block' : 'none'; });
     });
     var yes = leaf('হ্যাঁ'), no = leaf('না');
